@@ -37,7 +37,21 @@ NumPy sinh dữ liệu từ ba phân phối Gaussian có tâm lần lượt là 
 | 2 | 1.200 | 200 | 1.000 | 2.400 | Cả ba nhóm dùng `diag(1, 1)` |
 | 3 | 200 | 200 | 200 | 600 | Hai nhóm đầu dùng `diag(1, 1)`, nhóm 3 dùng `diag(10, 1)` |
 
-## 4. HƯỚNG DẪN CÀI ĐẶT
+## 4. KẾT QUẢ VÀ NHẬN XÉT
+
+| Câu | Ba tâm cụm trong một lần chạy, làm tròn 2 chữ số |
+| --- | --- |
+| 1 | `(8.19, 2.98)`, `(1.97, 1.98)`, `(3.05, 5.96)` |
+| 2 | `(7.93, 2.97)`, `(1.99, 2.06)`, `(3.02, 6.02)` |
+| 3 | `(7.79, 3.53)`, `(2.04, 2.01)`, `(1.90, 6.13)` |
+
+- **Câu 1.** Khi giữ nguyên 600 điểm và thử 20 cách khởi tạo, inertia dao động từ `1119.99` đến `2702.93`. Khởi tạo tâm có thể làm K-means hội tụ đến các cách chia cụm khác nhau.
+- **Câu 2.** Cụm nhỏ vẫn được tìm thấy trong lần chạy ở bảng. Mỗi điểm góp một hạng vào tổng bình phương khoảng cách, nên các cụm đông điểm có thể ảnh hưởng nhiều hơn đến cách chia cụm.
+- **Câu 3.** Nhóm thứ ba trải rộng theo trục x. Một số điểm ở rìa có thể gần tâm cụm khác hơn, làm lệch các tâm ước lượng.
+
+Tọa độ và thứ tự tâm cụm có thể thay đổi giữa các lần chạy do dữ liệu và tâm ban đầu được chọn ngẫu nhiên.
+
+## 5. HƯỚNG DẪN CÀI ĐẶT
 
 Dùng Python 3.10 trở lên. Mở PowerShell tại thư mục BTTH5 và cài NumPy.
 
@@ -46,7 +60,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install numpy
 ```
 
-## 5. HƯỚNG DẪN CHẠY CHƯƠNG TRÌNH
+## 6. HƯỚNG DẪN CHẠY CHƯƠNG TRÌNH
 
 Chạy cả ba câu. Chương trình in nhãn `Cau1`, `Cau2`, `Cau3` và ma trận tâm cụm của từng câu.
 
@@ -61,17 +75,3 @@ Chạy từng câu riêng.
 .\.venv\Scripts\python.exe assignment2.py
 .\.venv\Scripts\python.exe assignment3.py
 ```
-
-## 6. KẾT QUẢ VÀ NHẬN XÉT
-
-| Câu | Ba tâm cụm trong một lần chạy, làm tròn 2 chữ số |
-| --- | --- |
-| 1 | `(8.19, 2.98)`, `(1.97, 1.98)`, `(3.05, 5.96)` |
-| 2 | `(7.93, 2.97)`, `(1.99, 2.06)`, `(3.02, 6.02)` |
-| 3 | `(7.79, 3.53)`, `(2.04, 2.01)`, `(1.90, 6.13)` |
-
-- **Câu 1.** Khi giữ nguyên 600 điểm và thử 20 cách khởi tạo, inertia dao động từ `1119.99` đến `2702.93`. Khởi tạo tâm có thể làm K-means hội tụ đến các cách chia cụm khác nhau.
-- **Câu 2.** Cụm nhỏ vẫn được tìm thấy trong lần chạy ở bảng. Mỗi điểm góp một hạng vào tổng bình phương khoảng cách, nên các cụm đông điểm có thể ảnh hưởng nhiều hơn đến cách chia cụm.
-- **Câu 3.** Nhóm thứ ba trải rộng theo trục x. Một số điểm ở rìa có thể gần tâm cụm khác hơn, làm lệch các tâm ước lượng.
-
-Tọa độ và thứ tự tâm cụm có thể thay đổi giữa các lần chạy do dữ liệu và tâm ban đầu được chọn ngẫu nhiên.
